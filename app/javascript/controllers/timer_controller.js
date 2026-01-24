@@ -5,12 +5,20 @@ export default class extends Controller {
   static values = { mode: String, sessionId: Number }
 
   connect() {
-    this.seconds = 0
+    this.seconds = this.modeValue === "pomodoro" ? 1500 : 0
+    this.countdown = this.modeValue === "pomodoro"
     this.interval = setInterval(() => {
-      this.seconds++
+      this.seconds += this.countdown ? -1 : 1
       this.render()
+      if (this.countdown && this.seconds <= 0) this.completeCycle()
     }, 1000)
   }
+
+  completeCycle() {
+    alert("Break time!")
+    this.seconds = 300
+  }
+
 
   render() {
     const min = String(Math.floor(this.seconds / 60)).padStart(2, "0")
