@@ -1,9 +1,28 @@
 <h1><%= t("home.focus_prompt") %></h1>
 
-<%= form_with model: @session, url: focus_sessions_path do |f| %>
-  <%= f.text_field :subject, placeholder: t("home.focus_prompt") %>
+<%= form_with model: @session, local: true do |f| %>
+  <% if @session.errors.any? %>
+    <div class="errors">
+      <h2><%= t("errors.messages.form_errors") %>:</h2>
+      <ul>
+        <% @session.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-  <%= f.select :mode, [["Free", "free"], ["Pomodoro", "pomodoro"]] %>
+  <div class="field">
+    <%= f.label :subject, t("home.focus_subject") %>
+    <%= f.text_field :subject, placeholder: t("home.focus_prompt") %>
+  </div>
 
-  <%= f.submit t("home.start") %>
+  <div class="field">
+    <%= f.label :mode, t("home.focus_mode") %>
+    <%= f.select :mode, [["Free", "free"], ["Pomodoro", "pomodoro"]] %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit t("home.start") %>
+  </div>
 <% end %>

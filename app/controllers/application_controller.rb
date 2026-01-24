@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
          I18n.available_locales.include?(params[:locale].to_sym)
         params[:locale]
       else
-        current_user&.locale || I18n.default_locale
+        I18n.default_locale
       end
   end
 

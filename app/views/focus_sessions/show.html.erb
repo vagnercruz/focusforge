@@ -1,4 +1,22 @@
 <h2><%= @session.subject %></h2>
+
+<p>
+  <strong><%= t("focus.mode") %>:</strong>
+  <%= @session.mode.capitalize %>
+</p>
+
+<p>
+  <strong><%= t("focus.started_at") %>:</strong>
+  <%= l(@session.start_time, format: :short) if @session.start_time %>
+</p>
+
+<p>
+  <% if @session.end_time %>
+    <strong><%= t("focus.ended_at") %>:</strong>
+    <%= l(@session.end_time, format: :short) %>
+  <% end %>
+</p>
+
 <div data-controller="timer"
      data-timer-mode-value="<%= @session.mode %>"
      data-timer-session-id-value="<%= @session.id %>">
@@ -6,3 +24,5 @@
   <button data-action="timer#pause"><%= t("focus.pause") %></button>
   <button data-action="timer#finish"><%= t("focus.finish") %></button>
 </div>
+
+<%= link_to t("focus.back_to_list"), root_path, class: "btn" %>
