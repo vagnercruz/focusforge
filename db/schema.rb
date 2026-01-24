@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_24_212832) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_24_214234) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "focus_sessions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "cycles_completed"
+    t.datetime "end_time"
+    t.integer "mode"
+    t.datetime "start_time"
+    t.string "subject"
+    t.integer "total_seconds"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_focus_sessions_on_user_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -25,4 +38,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_24_212832) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "focus_sessions", "users"
 end
