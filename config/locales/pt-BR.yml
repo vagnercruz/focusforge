@@ -1,0 +1,10 @@
+pt-BR:
+  app:
+    name: FocusForge
+  home:
+    focus_prompt: "No que você vai focar?"
+    start: "Iniciar foco"
+    mode:
+      label: "Modo de foco"
+      free: "Livre"
+      pomodoro: "Ciclos Pomodoro"
