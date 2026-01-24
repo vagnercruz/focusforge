@@ -1,0 +1,9 @@
+<h1><%= t("home.focus_prompt") %></h1>
+
+<%= form_with model: @session, url: focus_sessions_path do |f| %>
+  <%= f.text_field :subject, placeholder: t("home.focus_prompt") %>
+
+  <%= f.select :mode, [["Free", "free"], ["Pomodoro", "pomodoro"]] %>
+
+  <%= f.submit t("home.start") %>
+<% end %>

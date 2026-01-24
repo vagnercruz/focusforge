@@ -1,0 +1,8 @@
+<h2><%= @session.subject %></h2>
+<div data-controller="timer"
+     data-timer-mode-value="<%= @session.mode %>"
+     data-timer-session-id-value="<%= @session.id %>">
+  <span data-timer-target="display">00:00</span>
+  <button data-action="timer#pause"><%= t("focus.pause") %></button>
+  <button data-action="timer#finish"><%= t("focus.finish") %></button>
+</div>
