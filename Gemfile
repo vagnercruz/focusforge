@@ -65,4 +65,4 @@ end
 
 gem "devise", "~> 5.0"
 
-gem "omniauth-spotify", "~> 0.0.13"
+gem "omniauth-spotify", "~> 1.0.2"
